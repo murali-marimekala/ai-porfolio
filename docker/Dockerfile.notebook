@@ -1,0 +1,75 @@
+# Jupyter Notebook container for AI/ML development
+FROM python:3.11-slim
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    git \
+    curl \
+    wget \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user
+RUN useradd --create-home --shell /bin/bash notebook \
+    && mkdir -p /home/notebook \
+    && chown -R notebook:notebook /home/notebook
+
+USER notebook
+WORKDIR /home/notebook
+
+# Install Python dependencies
+COPY --chown=notebook:notebook requirements/ requirements/
+RUN python -m venv /home/notebook/venv \
+    && /home/notebook/venv/bin/pip install --upgrade pip \
+    && /home/notebook/venv/bin/pip install -r requirements/notebook.txt
+
+# Install Jupyter and AI/ML libraries
+RUN /home/notebook/venv/bin/pip install \
+    jupyter \
+    jupyterlab \
+    ipykernel \
+    ipywidgets \
+    jupyter-contrib-nbextensions \
+    jupyter-nbextensions-configurator \
+    numpy \
+    pandas \
+    matplotlib \
+    seaborn \
+    scikit-learn \
+    tensorflow \
+    torch \
+    torchvision \
+    transformers \
+    datasets \
+    accelerate
+
+# Configure Jupyter
+RUN /home/notebook/venv/bin/jupyter nbextension enable --py --sys-prefix widgetsnbextension \
+    && /home/notebook/venv/bin/jupyter labextension install jupyterlab-plotly
+
+# Copy notebooks and configuration
+COPY --chown=notebook:notebook notebooks/ ./notebooks/
+COPY --chown=notebook:notebook jupyter_config.py ./
+
+# Create directories
+RUN mkdir -p /home/notebook/data /home/notebook/models /home/notebook/output
+
+# Set Jupyter configuration
+ENV JUPYTER_CONFIG_DIR=/home/notebook/.jupyter
+RUN mkdir -p $JUPYTER_CONFIG_DIR
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
+    CMD curl -f http://localhost:8888/api/status || exit 1
+
+# Expose Jupyter port
+EXPOSE 8888
+
+# Default command
+CMD ["/home/notebook/venv/bin/jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root", "--NotebookApp.token=''", "--NotebookApp.password=''"]

@@ -1,0 +1,127 @@
+{
+  "timestamp": "2025-11-27T20:19:14.260965",
+  "config": {
+    "DEFAULT": "<Section: DEFAULT>",
+    "thresholds": "<Section: thresholds>"
+  },
+  "benchmarks": {
+    "simple_computation": {
+      "result": 333328333350000,
+      "metrics": {
+        "operation": "simple_computation",
+        "execution_time": 0.04381418228149414,
+        "memory_start_mb": 82.515625,
+        "memory_end_mb": 82.546875,
+        "memory_peak_mb": 0.0019989013671875,
+        "cpu_start_percent": 20.2,
+        "cpu_end_percent": 18.4,
+        "timestamp": 1764274754.345834
+      }
+    },
+    "matrix_operations": {
+      "result": 249421042.82611597,
+      "metrics": {
+        "operation": "matrix_operations_iter_1",
+        "execution_time": 0.017390330632527668,
+        "memory_start_mb": 108.82291666666667,
+        "memory_end_mb": 127.4375,
+        "memory_peak_mb": 22.88990020751953,
+        "cpu_start_percent": 0.0,
+        "cpu_end_percent": 8.166666666666666,
+        "timestamp": 1764274754.36322,
+        "execution_time_std": 0.00023824640521074786,
+        "memory_start_mb_std": 20.486650622603953,
+        "memory_end_mb_std": 11.596255625470231,
+        "memory_peak_mb_std": 2.715321414192533e-05,
+        "cpu_start_percent_std": 0.0,
+        "cpu_end_percent_std": 6.3215680192672306,
+        "iterations": 3
+      }
+    },
+    "memory_intensive": {
+      "result": 50000318.49849371,
+      "metrics": {
+        "operation": "memory_intensive_operation",
+        "execution_time": 0.6203651428222656,
+        "memory_start_mb": 138.421875,
+        "memory_end_mb": 667.40625,
+        "memory_peak_mb": 764.2429809570312,
+        "cpu_start_percent": 0.0,
+        "cpu_end_percent": 0.0,
+        "timestamp": 1764274755.019434
+      }
+    },
+    "ai_model_comparison": {
+      "status": "completed",
+      "metrics": {
+        "simple_computation": {
+          "operation": "simple_computation",
+          "execution_time": 0.04381418228149414,
+          "memory_start_mb": 82.515625,
+          "memory_end_mb": 82.546875,
+          "memory_peak_mb": 0.0019989013671875,
+          "cpu_start_percent": 20.2,
+          "cpu_end_percent": 18.4,
+          "timestamp": 1764274754.345834
+        },
+        "matrix_operations_iter_1": {
+          "operation": "matrix_operations_iter_1",
+          "execution_time": 0.017165184020996094,
+          "memory_start_mb": 82.546875,
+          "memory_end_mb": 111.390625,
+          "memory_peak_mb": 22.889938354492188,
+          "cpu_start_percent": 0.0,
+          "cpu_end_percent": 9.1,
+          "timestamp": 1764274754.36322
+        },
+        "matrix_operations_iter_2": {
+          "operation": "matrix_operations_iter_2",
+          "execution_time": 0.01771998405456543,
+          "memory_start_mb": 111.390625,
+          "memory_end_mb": 132.53125,
+          "memory_peak_mb": 22.88988494873047,
+          "cpu_start_percent": 0.0,
+          "cpu_end_percent": 15.4,
+          "timestamp": 1764274754.381143
+        },
+        "matrix_operations_iter_3": {
+          "operation": "matrix_operations_iter_3",
+          "execution_time": 0.017285823822021484,
+          "memory_start_mb": 132.53125,
+          "memory_end_mb": 138.390625,
+          "memory_peak_mb": 22.889877319335938,
+          "cpu_start_percent": 0.0,
+          "cpu_end_percent": 0.0,
+          "timestamp": 1764274754.398623
+        },
+        "matrix_operations": {
+          "operation": "matrix_operations_iter_1",
+          "execution_time": 0.017390330632527668,
+          "memory_start_mb": 108.82291666666667,
+          "memory_end_mb": 127.4375,
+          "memory_peak_mb": 22.88990020751953,
+          "cpu_start_percent": 0.0,
+          "cpu_end_percent": 8.166666666666666,
+          "timestamp": 1764274754.36322,
+          "execution_time_std": 0.00023824640521074786,
+          "memory_start_mb_std": 20.486650622603953,
+          "memory_end_mb_std": 11.596255625470231,
+          "memory_peak_mb_std": 2.715321414192533e-05,
+          "cpu_start_percent_std": 0.0,
+          "cpu_end_percent_std": 6.3215680192672306,
+          "iterations": 3
+        },
+        "memory_intensive_operation": {
+          "operation": "memory_intensive_operation",
+          "execution_time": 0.6203651428222656,
+          "memory_start_mb": 138.421875,
+          "memory_end_mb": 667.40625,
+          "memory_peak_mb": 764.2429809570312,
+          "cpu_start_percent": 0.0,
+          "cpu_end_percent": 0.0,
+          "timestamp": 1764274755.019434
+        }
+      }
+    }
+  }
+}
