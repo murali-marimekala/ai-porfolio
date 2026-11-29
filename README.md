@@ -1,7 +1,7 @@
 # AI Portfolio
 
 A curated collection of generative AI, machine learning, MLOps, and learning
-projects by Murali Marimekala.
+projects by Murali Krishna Marimekala.
 
 ## Featured Work
 
