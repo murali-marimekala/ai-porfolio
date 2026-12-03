@@ -1,0 +1,5 @@
+flow_id,duration_seconds,total_bytes,packet_count
+flow-01,0.65,6400,49
+flow-02,1.09,10800,82
+flow-03,1.42,14100,106
+flow-04,120,50000000,400000

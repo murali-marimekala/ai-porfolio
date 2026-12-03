@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>EdgeGuard | Flow review</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/flow.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">E<span>.</span></span>
+      <div><strong>edgeguard</strong><small>NETWORK FLOW ANALYSIS</small></div>
+    </div>
+    <div class="top-right"><span class="local-dot"></span> Local workspace <span class="version">PROTOTYPE</span></div>
+  </header>
+
+  <main class="shell">
+    <div class="page-heading">
+      <div><div class="eyebrow"><span></span> YOUR WORKSPACE / FLOW REVIEW</div>
+        <h1>Find the unusual<span>.</span></h1>
+        <p>Turn network flow data into a focused list of things worth a closer look.</p>
+      </div>
+      <div class="privacy"><span aria-hidden="true">&#9672;</span><div><strong>Built for local analysis</strong><small>Your files stay on this computer.</small></div></div>
+    </div>
+
+    <div class="notice"><strong>Research prototype</strong><span>Flags indicate statistical outliers, not confirmed attacks. Validate against representative traffic before relying on results.</span></div>
+
+    <section class="card flow" id="training-flow" aria-labelledby="flow-title" hidden>
+      <div class="flow-header">
+        <div><span class="flow-kicker">TRAINING FLOW</span><h2 id="flow-title">From raw data to a trained model</h2></div>
+        <button type="button" class="replay" id="replay-training" disabled>Play walkthrough &#9654;</button>
+      </div>
+      <p class="flow-note" id="flow-note" role="status">Waiting for training to finish&hellip;</p>
+      <ol class="flow-stages" id="flow-stages"></ol>
+      <section class="lesson" id="flow-lesson" aria-labelledby="lesson-title" hidden>
+        <span class="flow-kicker">LEARN AT YOUR OWN PACE</span>
+        <h3 id="lesson-title"></h3>
+        <p><strong>What is happening?</strong> <span id="lesson-what"></span></p>
+        <p><strong>Why does it matter?</strong> <span id="lesson-why"></span></p>
+        <p><strong>In this run</strong> <span id="lesson-observe"></span></p>
+        <div class="lesson-controls">
+          <button type="button" class="replay" id="lesson-previous">Previous step</button>
+          <button type="button" class="replay lesson-next" id="lesson-next">Next step &rarr;</button>
+        </div>
+      </section>
+      <div class="flow-panels">
+        <div class="flow-panel" id="panel-data"><h4>1 &middot; Data in <small id="data-shape"></small></h4><p class="panel-caption" id="split-summary"></p><p class="panel-caption">Sample training rows:</p><div class="mini-table" id="data-table"></div></div>
+        <div class="flow-panel" id="panel-tensor"><h4>2 &middot; Feature matrix <small id="tensor-shape"></small></h4><div class="mini-table heat" id="tensor-table"></div><p class="panel-caption">Scaled to 0&ndash;1 for illustration only; the model trains on the original values.</p></div>
+        <div class="flow-panel wide" id="panel-fit"><h4>3 &middot; Fitting <small id="fit-counter"></small></h4><svg id="fit-chart" class="chart" viewBox="0 0 320 130" role="img" aria-label="Training trace chart"></svg><p class="panel-caption" id="fit-caption"></p></div>
+        <div class="flow-panel wide" id="panel-scores"><h4>4 &middot; Scores and threshold <small id="score-counter"></small></h4><svg id="score-chart" class="chart" viewBox="0 0 320 130" role="img" aria-label="Training score distribution with decision threshold"></svg><p class="panel-caption">Score distribution of the training flows. Flows right of the dashed line would be flagged.</p></div>
+        <div class="flow-panel wide" id="panel-validation"><h4>5 &middot; Held-out validation</h4><p id="validation-summary"></p><p class="panel-caption">Flag rate measures unusual flows, not detection accuracy. These rows were not used to fit the model or set its threshold.</p></div>
+      </div>
+      <p class="flow-disclaimer" id="flow-disclaimer"></p>
+    </section>
+
+    <div class="workspace">
+      <section class="setup" aria-labelledby="setup-title">
+        <div class="section-label"><span>01 / CONFIGURE</span><span class="section-line"></span></div>
+        <div class="demo-card">
+          <div><strong>Try a synthetic example</strong><p>Generate a baseline and new flows with three planted unusual patterns. No network traffic is captured.</p></div>
+          <button type="button" class="replay" id="generate-demo">Generate demo data</button>
+        </div>
+        <h2 id="setup-title">Set up your analysis</h2>
+        <p class="section-description">Start with a baseline, then compare it with a separate set of flows.</p>
+
+        <article class="card step-card">
+          <div class="card-top"><div class="step-number">01</div><div><h3>Train a baseline</h3><p>Teach EdgeGuard what typical traffic looks like.</p></div><span class="status" id="training-status">NOT TRAINED</span></div>
+          <form id="train-form">
+            <label class="upload" for="baseline-file">
+              <span class="upload-icon" aria-hidden="true">&#8593;</span>
+              <span><strong id="baseline-name">Choose baseline CSV</strong><small>At least 13 representative flows &middot; up to 5 MB</small></span>
+              <span class="browse">Browse</span>
+            </label>
+            <input id="baseline-file" name="file" type="file" accept=".csv,text/csv" required>
+            <div class="field-row"><label for="contamination">Expected anomaly fraction <span class="hint" title="Used to set the model's training threshold.">?</span></label><input id="contamination" name="contamination" type="number" min="0.001" max="0.5" step="any" value="0.05" required></div>
+            <p class="field-note">80% trains the model; 20% is held out for validation. Sets the threshold using the training portion.</p>
+            <button type="submit" class="button primary" id="train-button"><span id="train-label">Train baseline</span><span id="train-arrow" aria-hidden="true">&rarr;</span><span id="train-spinner" class="spinner" aria-hidden="true" hidden></span></button>
+            <div id="training-progress" class="training-progress" aria-hidden="true" hidden><span></span></div>
+          </form>
+        </article>
+
+        <article class="card step-card">
+          <div class="card-top"><div class="step-number">02</div><div><h3>Review new flows</h3><p>Compare new traffic against your trained baseline.</p></div><span class="status" id="scoring-status">WAITING</span></div>
+          <form id="score-form">
+            <label class="upload" for="flows-file">
+              <span class="upload-icon" aria-hidden="true">&#8593;</span>
+              <span><strong id="flows-name">Choose flows CSV</strong><small>Use a separate file &middot; up to 5 MB</small></span>
+              <span class="browse">Browse</span>
+            </label>
+            <input id="flows-file" name="file" type="file" accept=".csv,text/csv" required>
+            <button type="submit" class="button secondary" id="score-button" disabled>Analyze flows <span aria-hidden="true">&rarr;</span></button>
+          </form>
+        </article>
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="results" aria-labelledby="results-title">
+        <div class="section-label"><span>02 / INVESTIGATE</span><span class="section-line"></span></div>
+        <div class="results-heading"><div><h2 id="results-title">Analysis overview</h2><p class="section-description">Your latest review, at a glance.</p></div><span id="results-badge" class="result-badge">AWAITING DATA</span></div>
+        <div class="metrics">
+          <div class="metric card"><span>FLOWS ANALYZED</span><strong id="total-count">&mdash;</strong><small>In the selected file</small></div>
+          <div class="metric card accent"><span>FLAGGED FOR REVIEW</span><strong id="flagged-count">&mdash;</strong><small>Statistical outliers</small></div>
+          <div class="metric card"><span>FLAG RATE</span><strong id="flag-rate">&mdash;</strong><small>Of analyzed flows</small></div>
+        </div>
+        <div class="card results-card">
+          <div class="table-heading"><div><h3>Flow review</h3><p id="table-description">Results will appear after analysis.</p></div><button id="download" class="download" type="button" disabled>Download CSV <span aria-hidden="true">&darr;</span></button></div>
+          <div id="empty-state" class="empty-state"><div class="empty-icon" aria-hidden="true">&#8981;</div><strong>Nothing to review yet</strong><p>Train a baseline and analyze a separate flow file to see results here.</p></div>
+          <div id="table-wrap" class="table-wrap" hidden>
+            <table><thead><tr><th>FLOW</th><th>DURATION</th><th>BYTES</th><th>PACKETS</th><th>SCORE</th><th>STATUS</th></tr></thead><tbody id="results-body"></tbody></table>
+          </div>
+        </div>
+        <section class="schema" aria-labelledby="schema-title">
+          <div class="schema-icon" aria-hidden="true">{ }</div>
+          <div>
+            <h3 id="schema-title">What should my CSV contain?</h3>
+            <p>Required columns:</p>
+            <ul class="schema-columns">
+              <li><code>duration_seconds</code></li>
+              <li><code>total_bytes</code></li>
+              <li><code>packet_count</code></li>
+            </ul>
+            <p>Values must be finite and nonnegative. Optional columns are preserved in the download.</p>
+          </div>
+        </section>
+      </section>
+    </div>
+    <footer><span>EDGEGUARD <b>/</b> OFFLINE FLOW ANALYSIS</span><span>Models are kept in memory for this session. Retrain after a restart.</span></footer>
+  </main>
+</body>
+</html>

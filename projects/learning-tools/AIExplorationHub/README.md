@@ -1,5 +1,9 @@
 # 🧠 AI Learning Hub - Your Journey to AI Expertise
 
+> **Status: prototype.** This copy is missing the referenced dashboard assets
+> and notebooks, so the setup and feature claims below are not verified. See
+> the [project board](../../README.md) for the next step.
+
 A comprehensive, interactive web-based learning platform for mastering Artificial Intelligence from fundamentals to advanced applications. This platform combines interactive Jupyter notebooks with a dynamic dashboard for tracking progress, setting goals, and maintaining learning momentum.
 
 ## 🌟 Features
