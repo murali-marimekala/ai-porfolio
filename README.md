@@ -3,6 +3,16 @@
 A curated collection of generative AI, machine learning, MLOps, and learning
 projects by Murali Krishna Marimekala.
 
+## Start here
+
+- [Project board](projects/README.md): project status, recommended next project,
+  completion checklist, and ideas for new work.
+- [Learning and references](learning/README.md): courses, experiments, reference
+  material, and infrastructure examples.
+
+Projects are works in progress unless the project board says otherwise. A
+project's presence in this repository is not a claim that it is production-ready.
+
 ## Featured Work
 
 | Project | Focus | Highlights |
@@ -82,5 +92,10 @@ projects/
   generative-ai/
   machine-learning/
   mlops/
+  learning-tools/
 learning/
 ```
+
+Each project should explain the problem it solves, how to run it, its current
+limitations, and how its results were evaluated. See the [project
+board](projects/README.md) for the completion criteria.
